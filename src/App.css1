@@ -1,0 +1,699 @@
+/* ------------------------------
+   BASIS / LAYOUT
+--------------------------------*/
+
+.app {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, #0b1120 0, #020617 45%, #000000 100%);
+  color: #f9fafb;
+  font-size: 15px;
+}
+
+/* RTL-tilpassing */
+.app--rtl {
+  direction: rtl;
+}
+
+/* Seksjoner skal ikke havne under sticky header */
+.section,
+.hero {
+  scroll-margin-top: 80px;
+}
+
+/* ------------------------------
+   HEADER
+--------------------------------*/
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.96),
+    rgba(15, 23, 42, 0.96)
+  );
+  color: #f9fafb;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(250, 204, 21, 0.4);
+}
+
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+
+.logo-img {
+  height: 26px;
+  max-height: 26px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.8));
+}
+
+.logo-sub {
+  font-size: 0.7rem;
+  opacity: 0.85;
+  color: #fde68a;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Meny – skjult på mobil, synlig på nettbrett+ */
+
+.nav {
+  display: none;
+  gap: 1rem;
+  font-size: 0.9rem;
+  margin-left: 1rem;
+}
+
+.nav a {
+  opacity: 0.85;
+  position: relative;
+  padding-bottom: 0.15rem;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2rem;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: center;
+  background: linear-gradient(to right, #facc15, #f97316);
+  transition: transform 0.18s ease-out;
+}
+
+.nav a:hover {
+  opacity: 1;
+}
+
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+/* Smal skjerm: header kan brekke på to linjer */
+
+@media (max-width: 480px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+.lang-select {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  background: #020617;
+  color: #e5e7eb;
+  max-width: 170px;
+}
+
+.header-phone {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #facc15, #f97316);
+  color: #1f2933;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px #000, 0 10px 20px rgba(0, 0, 0, 0.5);
+  font-size: 0.78rem;
+}
+
+.header-phone:hover {
+  filter: brightness(1.05);
+}
+
+/* ------------------------------
+   HERO
+--------------------------------*/
+
+.hero {
+  padding: 2.2rem 1rem 2.6rem;
+  position: relative;
+}
+
+.hero-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-stripe-inner {
+  width: 160%;
+  height: 100%;
+  background-image: repeating-linear-gradient(
+    135deg,
+    #000000 0,
+    #000000 10px,
+    #facc15 10px,
+    #facc15 20px
+  );
+  opacity: 0.45;
+  transform: translateX(-5%);
+}
+
+.hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.75rem;
+  position: relative;
+  z-index: 1;
+  padding-top: 1.4rem;
+}
+
+/* Mobil: én kolonne */
+
+.hero-text h1 {
+  font-size: 2rem;
+  margin: 0 0 0.6rem;
+}
+
+.hero-subtitle {
+  margin: 0.25rem 0 1.1rem;
+  max-width: 32rem;
+  color: #e5e7eb;
+  font-size: 0.98rem;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.hero-badge {
+  font-size: 0.78rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(250, 204, 21, 0.6);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+/* HERO STATS */
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.hero-stat {
+  min-width: 80px;
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.hero-stat-value {
+  font-weight: 800;
+  color: #facc15;
+  font-size: 1rem;
+}
+
+.hero-stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+}
+
+/* HERO BILDE – mykere, mer "inni" layouten */
+
+.hero-image {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.hero-image-frame {
+  width: 100%;
+  max-width: 430px;
+  height: 230px;
+  border-radius: 2rem;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(circle at top, rgba(250, 204, 21, 0.24), transparent 55%),
+    radial-gradient(circle at bottom, rgba(15, 23, 42, 0.95), #020617);
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.95),
+    0 24px 55px rgba(0, 0, 0, 0.95);
+}
+
+/* myk “fade” rundt kantene */
+.hero-image-frame::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(
+    circle at center,
+    transparent 40%,
+    rgba(2, 6, 23, 0.95) 100%
+  );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.hero-image-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.03);
+  opacity: 0.92;
+  transition:
+    transform 0.25s ease-out,
+    opacity 0.25s ease-out;
+}
+
+.hero-image-frame:hover .hero-image-img {
+  transform: scale(1.06);
+  opacity: 1;
+}
+
+.hero-image-tag {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0.9rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #facc15;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ------------------------------
+   KNAPPER
+--------------------------------*/
+
+.btn {
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease-out,
+    box-shadow 0.12s ease-out,
+    background 0.12s ease-out,
+    color 0.12s ease-out,
+    border-color 0.12s ease-out;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #facc15, #f97316);
+  color: #111827;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.55);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.75);
+}
+
+.btn-secondary {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: #facc15;
+  color: #facc15;
+}
+
+.btn-secondary:hover {
+  background: rgba(250, 204, 21, 0.12);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: #facc15;
+  color: #facc15;
+}
+
+.btn-outline:hover {
+  background: #facc15;
+  color: #111827;
+}
+
+/* ------------------------------
+   SEKSJONER / TEKST
+--------------------------------*/
+
+.section {
+  padding: 2.2rem 1rem;
+}
+
+.section-alt {
+  background: radial-gradient(circle at center, #111827 0, #020617 55%);
+}
+
+.section-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.section-inner h2 {
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+}
+
+.section-intro {
+  max-width: 42rem;
+  margin-bottom: 1.2rem;
+  color: #e5e7eb;
+  font-size: 0.97rem;
+}
+
+.section-subtitle {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ------------------------------
+   CARDS / SERVICES
+--------------------------------*/
+
+.cards-grid {
+  display: grid;
+  margin-top: 1.1rem;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8);
+  transition:
+    transform 0.12s ease-out,
+    box-shadow 0.12s ease-out,
+    border-color 0.12s ease-out,
+    background 0.12s ease-out;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.95);
+  border-color: rgba(250, 204, 21, 0.7);
+  background: rgba(15, 23, 42, 0.98);
+}
+
+.card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(250, 204, 21, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+  color: #facc15;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #e5e7eb;
+}
+
+/* ------------------------------
+   TOURIST – mykere bilder
+--------------------------------*/
+
+.tourist-layout {
+  display: grid;
+  gap: 1.6rem;
+}
+
+/* container som gjør at bildene "smelter" mer inn */
+.tourist-images {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: 0.7rem;
+  border-radius: 1.8rem;
+  background:
+    radial-gradient(circle at top, rgba(15, 23, 42, 0.95), transparent 65%),
+    radial-gradient(circle at bottom, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95));
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.95),
+    0 22px 45px rgba(0, 0, 0, 0.9);
+}
+
+.tourist-image {
+  border-radius: 1.2rem;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 0 0 1px rgba(31, 41, 55, 0.8);
+  position: relative;
+}
+
+/* subtil "vinjettering" rundt kantene så de ikke føles som harde bokser */
+.tourist-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    transparent 55%,
+    rgba(2, 6, 23, 0.9) 100%
+  );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.tourist-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tourist-image.big {
+  min-height: 160px;
+}
+
+.tourist-image.small {
+  min-height: 110px;
+}
+
+/* ROUTES */
+
+.routes-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5rem 0 0;
+}
+
+.routes-list li {
+  position: relative;
+  margin-bottom: 0.4rem;
+  padding-left: 1.4rem;
+  font-size: 0.92rem;
+}
+
+.routes-list li::before {
+  content: "▣";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #facc15;
+}
+
+/* ------------------------------
+   GALLERY – behold "bokser" her
+--------------------------------*/
+
+.section-gallery {
+  background: radial-gradient(circle at top, #111827 0, #020617 70%);
+}
+
+.gallery-grid {
+  margin-top: 1.1rem;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gallery-item {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-item.wide {
+  max-height: 240px;
+}
+
+/* ------------------------------
+   CONTACT
+--------------------------------*/
+
+.contact-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.contact-details > div {
+  margin-bottom: 0.4rem;
+  font-size: 0.92rem;
+}
+
+.contact-details strong {
+  color: #facc15;
+}
+
+/* ------------------------------
+   FOOTER
+--------------------------------*/
+
+.footer {
+  border-top: 1px solid rgba(55, 65, 81, 0.8);
+  padding: 1rem;
+  background-color: #020617;
+  font-size: 0.8rem;
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  color: #9ca3af;
+}
+
+.footer-small {
+  opacity: 0.7;
+}
+
+/* ------------------------------
+   BREAKPOINTS
+--------------------------------*/
+
+/* Litt større mobil / små nettbrett */
+@media (min-width: 480px) and (max-width: 767px) {
+  .hero-text h1 {
+    font-size: 2.2rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-item.wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Nettbrett og opp */
+@media (min-width: 768px) {
+  .nav {
+    display: flex;
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .hero-text h1 {
+    font-size: 2.6rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  .tourist-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 2fr 1.5fr 1.5fr;
+  }
+
+  .gallery-item.wide {
+    grid-column: 1 / 3;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

@@ -1,0 +1,780 @@
+/* Voss Taxi – modern dark layout
+   Kortbasert, rolig, med sticky call-knapp på mobil
+*/
+
+.app {
+  min-height: 100vh;
+  background: #020617;
+  color: #e5e7eb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 15px;
+  overflow-x: hidden;
+}
+
+/* ekstra bunn-padding på mobil pga sticky knapp */
+@media (max-width: 640px) {
+  .app {
+    padding-bottom: 4rem;
+  }
+}
+
+.app--rtl {
+  direction: rtl;
+}
+
+.section,
+.hero {
+  scroll-margin-top: 80px;
+}
+
+/* ------------------------------
+   HEADER
+--------------------------------*/
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(15, 23, 42, 0.96);
+  border-bottom: 1px solid rgba(31, 41, 55, 1);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.75);
+}
+
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.logo-img {
+  height: 26px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.9));
+}
+
+.logo-sub {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9ca3af;
+}
+
+/* NAV */
+
+.nav {
+  display: none;
+  margin-left: 1.5rem;
+  gap: 1.1rem;
+  font-size: 0.88rem;
+}
+
+.nav a {
+  color: #e5e7eb;
+  opacity: 0.78;
+  position: relative;
+  padding-bottom: 0.15rem;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2rem;
+  height: 2px;
+  background: linear-gradient(to right, #22c55e, #bef264);
+  transform-origin: center;
+  transform: scaleX(0);
+  transition: transform 0.16s ease-out;
+}
+
+.nav a:hover {
+  opacity: 1;
+}
+
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+@media (min-width: 768px) {
+  .nav {
+    display: flex;
+  }
+}
+
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-select {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  background: #020617;
+  color: #e5e7eb;
+  font-size: 0.8rem;
+  max-width: 190px;
+}
+
+.header-phone {
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: #22c55e;
+  color: #022c22;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 1px #052e16,
+    0 10px 26px rgba(0, 0, 0, 0.9);
+}
+
+/* ------------------------------
+   HERO
+--------------------------------*/
+
+.hero {
+  padding: 2.7rem 1rem 1.7rem;
+}
+
+.hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.8rem;
+  background:
+    radial-gradient(circle at top left, #0b1120, #020617 60%),
+    radial-gradient(circle at bottom right, #020617, #000000);
+  border-radius: 1.8rem;
+  border: 1px solid rgba(31, 41, 55, 1);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.95);
+  padding: 1.8rem 1.4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtil lysstripe oppe i hero-kortet */
+.hero-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(34, 197, 94, 0.12),
+    transparent 40%,
+    rgba(190, 242, 100, 0.1)
+  );
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.hero-text,
+.hero-image {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 880px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+    padding: 2rem 2rem;
+  }
+}
+
+.hero-text h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.4rem;
+  line-height: 1.1;
+  color: #f9fafb;
+}
+
+.hero-subtitle {
+  margin: 0 0 1rem;
+  color: #e5e7eb;
+  max-width: 32rem;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.hero-badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.85);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+/* HERO STATS */
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.hero-stat {
+  min-width: 80px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(31, 41, 55, 1);
+}
+
+.hero-stat-value {
+  font-weight: 800;
+  color: #bef264;
+}
+
+.hero-stat-label {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* HERO-BILDE */
+
+.hero-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image-frame {
+  width: 100%;
+  max-width: 360px;
+  height: 210px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(31, 41, 55, 1);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.95);
+  background: #020617;
+  position: relative;
+}
+
+.hero-image-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+  transition:
+    transform 0.25s ease-out,
+    opacity 0.25s ease-out;
+  opacity: 0.96;
+}
+
+.hero-image-frame:hover .hero-image-img {
+  transform: scale(1.06);
+  opacity: 1;
+}
+
+.hero-image-tag {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0.9rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #bbf7d0;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Mobil – mindre luft og strammere kort */
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 1.6rem 0.9rem 1.4rem;
+  }
+
+  .hero-inner {
+    border-radius: 1.4rem;
+    padding: 1.4rem 1.1rem;
+    gap: 1.2rem;
+  }
+
+  .section {
+    padding: 1rem 0.9rem;
+  }
+
+  .section-inner {
+    margin: 0.7rem auto;
+    padding: 1.4rem 1.1rem;
+    border-radius: 1.3rem;
+  }
+}
+
+/* ------------------------------
+   KNAPPER
+--------------------------------*/
+
+.btn {
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.15s ease-out,
+    transform 0.08s ease-out,
+    box-shadow 0.12s ease-out,
+    color 0.15s ease-out,
+    border-color 0.15s ease-out;
+}
+
+.btn-primary {
+  background: #22c55e;
+  color: #022c22;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.9);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 1);
+  background: #4ade80;
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: #4ade80;
+  color: #bbf7d0;
+}
+
+.btn-secondary:hover {
+  background: rgba(34, 197, 94, 0.1);
+}
+
+/* Sterkere call-knapp på veldig smal mobil */
+
+@media (max-width: 480px) {
+  .hero-cta .btn-primary {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .contact-actions .btn-primary {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+/* ------------------------------
+   SEKSJONER / CARDS
+--------------------------------*/
+
+.section {
+  padding: 1.3rem 1rem;
+}
+
+.section-inner {
+  max-width: 1120px;
+  margin: 1rem auto;
+  background:
+    radial-gradient(circle at top left, #020617, #020617 55%, #000),
+    radial-gradient(circle at bottom right, #020617, #000);
+  border-radius: 1.6rem;
+  border: 1px solid rgba(31, 41, 55, 1);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.95);
+  padding: 1.7rem 1.4rem;
+}
+
+.section-inner h2 {
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+  font-size: 1.6rem;
+  color: #f9fafb;
+}
+
+.section-intro {
+  max-width: 40rem;
+  margin-bottom: 1.2rem;
+  color: #d1d5db;
+  font-size: 0.96rem;
+}
+
+.section-subtitle {
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+/* SERVICES */
+
+.cards-grid {
+  display: grid;
+  margin-top: 1.2rem;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  background: rgba(2, 6, 23, 0.98);
+  border-radius: 1.1rem;
+  padding: 1.05rem;
+  border: 1px solid rgba(31, 41, 55, 1);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.9);
+}
+
+.card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #22c55e;
+  color: #022c22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 0.3rem;
+  font-size: 1rem;
+  color: #f9fafb;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #d1d5db;
+}
+
+/* ------------------------------
+   TOURIST
+--------------------------------*/
+
+.tourist-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .tourist-layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.tourist-images {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.tourist-image {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(31, 41, 55, 1);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.95);
+}
+
+.tourist-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tourist-image.big {
+  min-height: 150px;
+}
+
+.tourist-image.small {
+  min-height: 110px;
+}
+
+.routes-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.routes-list li {
+  position: relative;
+  padding-left: 1.2rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.94rem;
+  color: #e5e7eb;
+}
+
+.routes-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #4ade80;
+}
+
+/* ------------------------------
+   GALLERY
+--------------------------------*/
+
+.section-gallery .section-inner {
+  background:
+    radial-gradient(circle at top, #020617, #020617 60%, #000),
+    radial-gradient(circle at bottom, #020617, #000);
+}
+
+/* Responsivt grid som tåler mange bilder */
+.gallery-grid {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.1rem;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+
+.gallery-item {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(31, 41, 55, 1);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.95);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* knapp for å vise alle / færre bilder */
+.gallery-toggle {
+  margin-top: 1rem;
+  display: inline-flex;
+}
+
+/* ------------------------------
+   CONTACT – mørk, rolig
+--------------------------------*/
+
+#contact .section-inner {
+  background:
+    radial-gradient(circle at top left, #0b1120, #020617 60%),
+    radial-gradient(circle at bottom right, #020617, #000);
+  color: #e5e7eb;
+  border-color: rgba(31, 41, 55, 1);
+  box-shadow: 0 18px 46px rgba(0,0,0,0.95);
+}
+
+#contact h2 {
+  color: #f9fafb;
+}
+
+#contact .section-intro {
+  color: #d1d5db;
+}
+
+/* GRID */
+.contact-grid {
+  display: grid;
+  gap: 1.4rem;
+}
+
+@media (min-width: 768px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+  }
+}
+
+/* MAIN CONTENT */
+.contact-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.contact-call.btn-primary {
+  background: #22c55e;
+  color: #022c22;
+}
+
+.contact-email.btn-secondary {
+  border-color: #22c55e;
+  color: #bbf7d0;
+}
+
+/* HOURS */
+.contact-hours {
+  margin-top: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #d1d5db;
+}
+
+.contact-hours-icon {
+  font-size: 1rem;
+}
+
+/* RIGHT SIDE */
+.contact-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* CONTACT LINES */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.contact-icon {
+  font-size: 0.95rem;
+}
+
+.contact-label {
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.contact-value,
+.contact-item a {
+  color: #d1d5db;
+  text-decoration: none;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+}
+
+/* MAP */
+.contact-map {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(31, 41, 55, 0.9);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.95);
+  background: #0b1120;
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: 180px;
+  border: 0;
+}
+
+@media (min-width: 768px) {
+  .contact-map iframe {
+    height: 200px;
+  }
+}
+
+/* ------------------------------
+   FOOTER
+--------------------------------*/
+
+.footer {
+  border-top: 1px solid rgba(15, 23, 42, 1);
+  padding: 1.1rem 1rem;
+  background: #020617;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.footer-small {
+  opacity: 0.8;
+}
+
+@media (min-width: 768px) {
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* ------------------------------
+   MOBILE STICKY CALL BUTTON
+--------------------------------*/
+
+.mobile-sticky-call {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0.7rem;
+  z-index: 60;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: #22c55e;
+  color: #022c22;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow:
+    0 0 0 1px #052e16,
+    0 14px 30px rgba(0, 0, 0, 1);
+  display: none;
+  max-width: calc(100% - 1.8rem);
+  text-align: center;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+/* vis bare på mobil / små skjermer */
+@media (max-width: 640px) {
+  .mobile-sticky-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+}
